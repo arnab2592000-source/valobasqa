@@ -13,7 +13,7 @@
 <style>
 /* VOICE occasion: tender and a little cheeky, a love note rather than a party
    IDEA a laal-paar white Pujo sari / festival card, alpona painted on the floor
-   PICTURE alpona mandala; alta footprints walking to a glowing gate; a clay diya
+   PICTURE alpona mandala; alta footprints to a glowing gate; a tear-off calendar; a clay diya she lights
    COLOUR sari white ground, sindoor red borders and marks, marigold gold, shiuli orange
    TYPE Tiro Bangla for every word she reads, Hind Siliguri for buttons
    LAYOUT one screen at a time: picture on top, words under it, one column at every width */
@@ -80,8 +80,9 @@ h1.s{font-size:clamp(24px,5.6vw,36px)}
 h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
 .p{margin:0;font-size:clamp(19px,4.4vw,23px);text-wrap:balance}
 .en{margin:0;font-style:italic;font-size:17px;color:var(--soft);text-wrap:balance}
-.btn{min-height:50px;padding:0 30px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font:600 18px/1 "Hind Siliguri",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s}
+.btn{min-height:50px;padding:0 30px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font:600 18px/1 "Hind Siliguri",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s,opacity .3s}
 .btn.gh{background:var(--bg);color:var(--red)}
+.btn:disabled{opacity:.4;cursor:default}
 .hint{margin:0;min-height:21px;font:500 15px/1.4 "Hind Siliguri",sans-serif;color:var(--soft)}
 </style>
 <main id="stage">
@@ -99,8 +100,9 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
 
   <style>
   .row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:96px}
-  #yes{transform:scale(var(--s,1));padding:0 38px}
-  #no.fly{position:fixed;z-index:50;margin:0;transition:left .3s cubic-bezier(.3,1.4,.5,1),top .3s cubic-bezier(.3,1.4,.5,1)}
+  #yes{padding:0 38px;opacity:0;transform:scale(.6);transition:opacity .45s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+  #yes.in{opacity:1;transform:scale(var(--s,1))}
+  #no.fly{position:fixed;z-index:50;margin:0;transition:left .38s cubic-bezier(.3,1.4,.5,1),top .38s cubic-bezier(.3,1.4,.5,1)}
   </style>
   <section class="scr" aria-label="প্রশ্ন">
     <div class="in">
@@ -108,7 +110,7 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
       <h1 id="q" tabindex="-1">আমার সাথে একটা ডেটে যাবে?</h1>
       <p class="en" id="qe">Will you go on a date with me?</p>
       <div class="row" id="row">
-        <button class="btn" id="yes">হ্যাঁ</button>
+        <button class="btn" id="yes" disabled>হ্যাঁ</button>
         <button class="btn gh" id="no">না</button>
       </div>
       <p class="hint" id="hint" aria-live="polite"></p>
@@ -147,11 +149,53 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
       <p class="en">Wherever you go, I'd walk beside you all the way to heaven's door.</p>
       <p class="ask">তাহলে, প্রথম ডেটটা কোথায়?</p>
       <div class="opts">
-        <button class="opt" aria-pressed="false">ফুচকা আর লম্বা হাঁটা</button>
-        <button class="opt" aria-pressed="false">কফি আর জমিয়ে আড্ডা</button>
-        <button class="opt" aria-pressed="false">সূর্যাস্ত, যেখানে খুশি</button>
-        <button class="opt" aria-pressed="false">তুমি বলো, আমি হাজির</button>
+        <button class="opt pl" aria-pressed="false">ফুচকা আর লম্বা হাঁটা</button>
+        <button class="opt pl" aria-pressed="false">কফি আর জমিয়ে আড্ডা</button>
+        <button class="opt pl" aria-pressed="false">সূর্যাস্ত, যেখানে খুশি</button>
+        <button class="opt pl" aria-pressed="false">তুমি বলো, আমি হাজির</button>
       </div>
+    </div>
+  </section>
+
+  <style>
+  .cal{position:relative;width:min(200px,54vw);padding-bottom:14px;border-radius:14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--red) 30%,transparent);box-shadow:0 10px 24px color-mix(in srgb,var(--red) 16%,transparent);rotate:-2deg;overflow:hidden}
+  .cal-top{position:relative;padding:16px 0 10px;background:var(--red);color:#fff;font:600 16px/1 "Hind Siliguri",sans-serif}
+  .cal-top::before,.cal-top::after{content:"";position:absolute;top:5px;width:9px;height:9px;border-radius:50%;background:var(--bg)}
+  .cal-top::before{left:26%}.cal-top::after{right:26%}
+  .cal-d{margin-top:6px;font-size:clamp(52px,13vw,68px);line-height:1.1;color:var(--red)}
+  .cal-w{font-size:18px;line-height:1.3;padding:0 10px}
+  .cal-t{min-height:21px;margin-top:2px;font:500 15px/1.4 "Hind Siliguri",sans-serif;color:var(--soft)}
+  .cal.pop{animation:pop .35s ease-out}
+  @keyframes pop{from{transform:translateY(-6px) scale(.97)}}
+  .lab{align-self:flex-start;margin:2px 0 -8px;font:600 14px/1.4 "Hind Siliguri",sans-serif;color:var(--soft)}
+  .days{display:flex;gap:8px;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;scrollbar-width:thin}
+  .day{flex:none;scroll-snap-align:start;width:62px;min-height:70px;padding:0;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--red) 35%,transparent);background:var(--card);display:grid;place-content:center;line-height:1.2;cursor:pointer}
+  .day small{font:500 13px "Hind Siliguri",sans-serif;color:var(--soft)}
+  .day b{font-weight:400;font-size:24px}
+  .day[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+  .day[aria-pressed=true] small{color:#fff}
+  .times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+  .opt.time{min-height:46px;padding:6px 4px;text-align:center;font-size:15px}
+  </style>
+  <section class="scr" aria-label="কবে">
+    <div class="in">
+      <div class="cal" id="cal" aria-live="polite">
+        <div class="cal-top" id="calM"></div>
+        <div class="cal-d" id="calD">?</div>
+        <div class="cal-w" id="calW">একটা দিন বেছে নাও</div>
+        <div class="cal-t" id="calT"></div>
+      </div>
+      <h1 class="s" tabindex="-1">কবে দেখা হচ্ছে?</h1>
+      <p class="lab">দিন</p>
+      <div class="days" id="days"></div>
+      <p class="lab">সময়</p>
+      <div class="times">
+        <button class="opt time" aria-pressed="false">বিকেল ৪টে</button>
+        <button class="opt time" aria-pressed="false">সন্ধে ৬টা</button>
+        <button class="opt time" aria-pressed="false">রাত ৮টা</button>
+        <button class="opt time" aria-pressed="false">তুমি বলো</button>
+      </div>
+      <button class="btn" id="ok3" disabled>ঠিক আছে</button>
     </div>
   </section>
 
@@ -159,28 +203,44 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
   .flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.4s ease-in-out infinite alternate}
   @keyframes fl{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.93,1.07) rotate(1.5deg)}100%{transform:scale(1.04,.95) rotate(-1deg)}}
   .sh{fill:var(--ink);opacity:.12}
+  .diyab{position:relative;padding:0;border:0;background:none;border-radius:24px;cursor:pointer}
+  .diyab:not(.lit)::after{content:"";position:absolute;left:50%;top:44%;width:84px;height:84px;margin:-42px;border-radius:50%;border:2px solid var(--gold);animation:ring 1.8s ease-out infinite;pointer-events:none}
+  @keyframes ring{from{transform:scale(.45);opacity:.9}to{transform:scale(1.6);opacity:0}}
+  .flm{transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:scale(.15);transition:opacity .5s,transform .8s cubic-bezier(.2,1.6,.4,1)}
+  .lit .flm{opacity:1;transform:none}
+  .glw{opacity:0;transition:opacity 1.4s}
+  .lit .glw{opacity:1}
+  .rv{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .rv>*{opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+  .rv.on>*{opacity:1;transform:none}
+  .rv.on>:nth-child(1){transition-delay:.4s}.rv.on>:nth-child(2){transition-delay:1.3s}.rv.on>:nth-child(3){transition-delay:2.2s}.rv.on>:nth-child(4){transition-delay:3s}
   </style>
   <section class="scr" aria-label="কারণ">
     <div class="in">
-      <svg class="pic diya" viewBox="0 0 200 160" aria-hidden="true">
-        <defs>
-          <radialGradient id="dg" cx=".5" cy=".42"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
-          <linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8590c"/><stop offset=".55" stop-color="#ffb703"/><stop offset="1" stop-color="#fff1a8"/></linearGradient>
-        </defs>
-        <circle cx="100" cy="70" r="70" fill="url(#dg)"/>
-        <ellipse class="sh" cx="100" cy="143" rx="54" ry="5"/>
-        <path fill="#c0532b" d="M44 104 Q100 162 156 104Z"/>
-        <path fill="#9a3d1c" opacity=".55" d="M104 104 H156 Q142 128 104 136Z"/>
-        <ellipse cx="100" cy="104" rx="56" ry="10" fill="#de7a45"/>
-        <ellipse cx="100" cy="104" rx="46" ry="6.5" fill="#5a2412"/>
-        <path d="M100 104 V93" stroke="#3a1a0e" stroke-width="3" stroke-linecap="round"/>
-        <g class="flame"><path fill="url(#fg)" d="M100 38 C114 57 116 74 100 93 C84 74 86 57 100 38Z"/><path fill="#fffbe0" d="M100 64 C106 72 106 81 100 89 C94 81 94 72 100 64Z"/></g>
-        <g class="r"><circle cx="26" cy="140" r="2.5"/><circle cx="36" cy="132" r="2"/><circle cx="174" cy="140" r="2.5"/><circle cx="164" cy="132" r="2"/><circle cx="18" cy="150" r="1.6"/><circle cx="182" cy="150" r="1.6"/></g>
-      </svg>
-      <h1 class="s" tabindex="-1">তুই আমাকে, আমাকেই চিনতে সাহায্য করেছিস।</h1>
-      <p class="p">তাই তো বারবার তোর কাছেই ফিরে আসি।</p>
-      <p class="en">Even if the chance is 1%, I want to make it count.</p>
-      <button class="btn" id="next3">আর একটা কথা…</button>
+      <button class="diyab" id="diyab" data-f aria-label="প্রদীপ জ্বালাও">
+        <svg class="pic diya" viewBox="0 0 200 160" aria-hidden="true">
+          <defs>
+            <radialGradient id="dg" cx=".5" cy=".42"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8590c"/><stop offset=".55" stop-color="#ffb703"/><stop offset="1" stop-color="#fff1a8"/></linearGradient>
+          </defs>
+          <circle class="glw" cx="100" cy="70" r="70" fill="url(#dg)"/>
+          <ellipse class="sh" cx="100" cy="143" rx="54" ry="5"/>
+          <path fill="#c0532b" d="M44 104 Q100 162 156 104Z"/>
+          <path fill="#9a3d1c" opacity=".55" d="M104 104 H156 Q142 128 104 136Z"/>
+          <ellipse cx="100" cy="104" rx="56" ry="10" fill="#de7a45"/>
+          <ellipse cx="100" cy="104" rx="46" ry="6.5" fill="#5a2412"/>
+          <path d="M100 104 V93" stroke="#3a1a0e" stroke-width="3" stroke-linecap="round"/>
+          <g class="flm"><g class="flame"><path fill="url(#fg)" d="M100 38 C114 57 116 74 100 93 C84 74 86 57 100 38Z"/><path fill="#fffbe0" d="M100 64 C106 72 106 81 100 89 C94 81 94 72 100 64Z"/></g></g>
+          <g class="r"><circle cx="26" cy="140" r="2.5"/><circle cx="36" cy="132" r="2"/><circle cx="174" cy="140" r="2.5"/><circle cx="164" cy="132" r="2"/><circle cx="18" cy="150" r="1.6"/><circle cx="182" cy="150" r="1.6"/></g>
+        </svg>
+      </button>
+      <p class="hint" id="dh">প্রদীপটা ছুঁয়ে দেখো</p>
+      <div class="rv" id="rv">
+        <h1 class="s">তুই আমাকে, আমাকেই চিনতে সাহায্য করেছিস।</h1>
+        <p class="p">তাই তো বারবার তোর কাছেই ফিরে আসি।</p>
+        <p class="en">Even if the chance is 1%, I want to make it count.</p>
+        <button class="btn" id="next4">আর একটা কথা…</button>
+      </div>
     </div>
   </section>
 
@@ -190,8 +250,7 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
   .tkt{width:100%;max-width:400px;margin-top:4px;border:2px dashed var(--red);border-radius:16px;padding:14px 18px;background:var(--card);display:grid;gap:4px;text-align:left}
   .tkt small{font:500 14px/1.45 "Hind Siliguri",sans-serif;color:var(--soft)}
   .tkt b{font-weight:400;font-size:23px;line-height:1.35;color:var(--red)}
-  .end{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px}
-  .lnk{display:inline-block;padding:10px 4px;font:600 16px/1.4 "Hind Siliguri",sans-serif;color:var(--red);text-underline-offset:3px}
+  .tkt .wh{font-size:18px;line-height:1.4}
   .again{min-height:44px;padding:0 6px;border:0;background:none;font:500 15px "Hind Siliguri",sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   </style>
   <section class="scr" aria-label="শেষ পাতা">
@@ -204,11 +263,10 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
       <div class="tkt">
         <small>প্রথম ডেট</small>
         <b id="place">তুমি যেখানে বলবে</b>
-        <small>দিন আর সময় তুমি ঠিক করো। স্ক্রিনশট নিয়ে আমাকে পাঠিয়ে দাও 💌</small>
+        <span class="wh" id="when">দিন আর সময় তুমি বলো</span>
+        <small>স্ক্রিনশট নিয়ে আমাকে পাঠিয়ে দাও 💌</small>
       </div>
-      <div class="end">
-        <button class="again" id="again">আবার প্রথম থেকে</button>
-      </div>
+      <button class="again" id="again">আবার প্রথম থেকে</button>
     </div>
   </section>
 
@@ -216,7 +274,7 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
 
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -236,12 +294,13 @@ $('#feet').innerHTML=[-1,1].map(p=>R(7,i=>{
 })).join('');
 
 /* screens */
-const scr=[...document.querySelectorAll('.scr')];
+const scr=$$('.scr');
 const yes=$('#yes'),no=$('#no'),row=$('#row'),hint=$('#hint'),q=$('#q'),qe=$('#qe'),why2=$('#why2'),mus=$('#mus');
-let cur=0,tries=0,last=0,said=false,t2,t4;
+let cur=0,tries=0,hops=0,k=0,last=0,said=false,t2,t4,hopT,hopS,yesT;
 scr.forEach((s,i)=>{s.inert=i!==0});
 function park(){
-  if(no.parentNode!==row){row.appendChild(no)}
+  clearInterval(hopT);clearTimeout(hopS);
+  if(no.parentNode!==row)row.appendChild(no);
   no.classList.remove('fly');no.style.left=no.style.top='';no.style.visibility='';
 }
 function go(n){
@@ -249,44 +308,63 @@ function go(n){
   scr.forEach((s,i)=>{s.classList.toggle('on',i===n);s.inert=i!==n});
   if(n!==1)park();
   scr[n].scrollTop=0;
-  const h=scr[n].querySelector('h1');
-  if(h)h.focus({preventScroll:true});
-  if(n===4){why2.classList.remove('shown');clearTimeout(t4);t4=setTimeout(()=>why2.classList.add('shown'),1300);shower(36)}
-}
-function reset(){
-  tries=0;said=false;yes.style.setProperty('--s','1');
-  q.textContent='আমার সাথে একটা ডেটে যাবে?';qe.textContent='Will you go on a date with me?';
-  no.textContent='না';hint.textContent='';park();
+  const f=scr[n].querySelector('[data-f]')||scr[n].querySelector('h1');
+  if(f)f.focus({preventScroll:true});
+  if(n===1)enter1();
+  if(n===5){why2.classList.remove('shown');clearTimeout(t4);t4=setTimeout(()=>why2.classList.add('shown'),1300);shower(36)}
 }
 
-/* the No button that can't be caught */
-const msgs=['সত্যি না? 🥺','আরেকবার ভাবো','ধরতে পারবে না 😝','মা দুর্গা দেখছেন কিন্তু 👀','এত নিষ্ঠুর? 💔','ফুচকা খাওয়াবো তো!','বোতামটাও রাজি নয়','হ্যাঁ-টা টিপে দাও না 🌸'];
-function dodge(e){
+/* the question: No starts running at once, Yes arrives after the show has begun */
+const msgs=['সত্যি না? 🥺','আরেকবার ভাবো','ধরতে পারবে না 😝','মা দুর্গা দেখছেন কিন্তু 👀','এত নিষ্ঠুর? 💔','ফুচকা খাওয়াবো তো!','বোতামটাও রাজি নয়','হ্যাঁ-টা টিপে দাও না 🌸','পালাই পালাই 🏃'];
+function enter1(){
+  clearTimeout(yesT);clearTimeout(hopS);clearInterval(hopT);
   if(said)return;
-  const now=performance.now();if(now-last<220)return;last=now;
-  if(!no.classList.contains('fly')){
-    const r0=no.getBoundingClientRect();
-    no.style.left=r0.left+'px';no.style.top=r0.top+'px';
-    document.body.appendChild(no);no.classList.add('fly');void no.offsetWidth;
-  }
-  tries++;
-  no.textContent=msgs[(tries-1)%msgs.length];
-  yes.style.setProperty('--s',Math.min(1.6,1+tries*.07).toFixed(2));
-  if(tries===3)hint.textContent='‘না’ বোতামটা আজ ছুটিতে আছে।';
-  if(tries===7)hint.textContent='এখানে শুধু একটা উত্তরই কাজ করে 😌';
+  yes.disabled=true;yes.classList.remove('in');
+  yesT=setTimeout(()=>{yes.disabled=false;yes.classList.add('in')},2300);
+  hopS=setTimeout(()=>{clearInterval(hopT);hop();hopT=setInterval(hop,1350)},650);
+}
+function fly(){
+  if(no.classList.contains('fly'))return;
+  const r0=no.getBoundingClientRect();
+  no.style.left=r0.left+'px';no.style.top=r0.top+'px';
+  document.body.appendChild(no);no.classList.add('fly');void no.offsetWidth;
+}
+function place(px,py){
   const W=innerWidth,H=innerHeight,bw=no.offsetWidth,bh=no.offsetHeight,m=16,top=86,bot=110;
-  const yr=yes.getBoundingClientRect(),pad=26;
-  const px=e&&e.clientX!=null?e.clientX:W/2,py=e&&e.clientY!=null?e.clientY:H/2;
+  const rr=row.getBoundingClientRect(),pad=16;
   const far=[];let best=null,bs=-1;
   for(let i=0;i<40;i++){
     const x=m+Math.random()*Math.max(1,W-bw-2*m),y=top+Math.random()*Math.max(1,H-bh-top-bot);
-    if(x+bw>yr.left-pad&&x<yr.right+pad&&y+bh>yr.top-pad&&y<yr.bottom+pad)continue;
+    if(x+bw>rr.left-pad&&x<rr.right+pad&&y+bh>rr.top-pad&&y<rr.bottom+pad)continue;
     const d=Math.hypot(x+bw/2-px,y+bh/2-py);
     if(d>Math.min(W,H)*.35)far.push([x,y]);
     if(d>bs){bs=d;best=[x,y]}
   }
   const pick=far.length?far[Math.random()*far.length|0]:best;
   if(pick){no.style.left=pick[0]+'px';no.style.top=pick[1]+'px'}
+}
+function hintUp(){
+  const n=hops+tries;
+  if(n===3)hint.textContent='‘না’ বোতামটা আজ ছুটিতে আছে।';
+  if(n===8)hint.textContent='এখানে শুধু একটা উত্তরই কাজ করে 😌';
+}
+function hop(){
+  if(cur!==1||said)return;
+  fly();
+  no.textContent=msgs[k++%msgs.length];
+  hops++;hintUp();
+  const r=no.getBoundingClientRect();
+  place(r.left+r.width/2,r.top+r.height/2);
+}
+function dodge(e){
+  if(said||cur!==1)return;
+  const now=performance.now();if(now-last<220)return;last=now;
+  fly();tries++;
+  no.textContent=msgs[k++%msgs.length];
+  yes.style.setProperty('--s',Math.min(1.6,1+tries*.08).toFixed(2));
+  hintUp();
+  place(e&&e.clientX!=null?e.clientX:innerWidth/2,e&&e.clientY!=null?e.clientY:innerHeight/2);
+  clearInterval(hopT);hopT=setInterval(hop,1350);
 }
 no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge(e)});
 no.addEventListener('pointerdown',e=>{e.preventDefault();dodge(e)});
@@ -298,22 +376,79 @@ addEventListener('pointermove',e=>{
   const dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom);
   if(Math.hypot(dx,dy)<40)dodge(e);
 });
-
 yes.addEventListener('click',()=>{
-  if(said)return;said=true;
+  if(said||yes.disabled)return;said=true;
+  clearInterval(hopT);clearTimeout(hopS);
   no.style.visibility='hidden';
   q.textContent='আমি জানতাম! 🥹';qe.textContent='I knew it.';
-  burst(yes,90);
-  clearTimeout(t2);t2=setTimeout(()=>go(2),1400);
+  burst(yes,90);dhak();
+  clearTimeout(t2);t2=setTimeout(()=>go(2),1700);
 });
 $('#open').addEventListener('click',()=>{startMusic();go(1)});
-const opts=[...document.querySelectorAll('.opt')];let tm;
-opts.forEach(b=>b.addEventListener('click',()=>{
-  opts.forEach(o=>o.setAttribute('aria-pressed',o===b));
+
+/* where */
+let tm;
+$$('.pl').forEach(b=>b.addEventListener('click',()=>{
+  $$('.pl').forEach(o=>o.setAttribute('aria-pressed',o===b));
   $('#place').textContent=b.textContent;
   clearTimeout(tm);tm=setTimeout(()=>go(3),750);
 }));
-$('#next3').addEventListener('click',()=>go(4));
+
+/* when: the next ten days, in Bengali, on a tear-off calendar */
+const fmt=o=>{try{return new Intl.DateTimeFormat('bn-IN',o)}catch(e){return new Intl.DateTimeFormat('en-IN',o)}};
+const fW=fmt({weekday:'short'}),fD=fmt({day:'numeric'}),fM=fmt({month:'long'}),fWL=fmt({weekday:'long'}),fL=fmt({weekday:'long',day:'numeric',month:'long'});
+const days=Array.from({length:10},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return d});
+$('#days').innerHTML=days.map((d,i)=>`<button class="day" aria-pressed="false" data-i="${i}"><small>${fW.format(d)}</small><b>${fD.format(d)}</b></button>`).join('');
+let day=null,time=null;
+function cal(anim){
+  const c=$('#cal');
+  $('#calM').textContent=fM.format(day||days[0]);
+  $('#calD').textContent=day?fD.format(day):'?';
+  $('#calW').textContent=day?fWL.format(day):'একটা দিন বেছে নাও';
+  $('#calT').textContent=time?(time==='তুমি বলো'?'সময় তুমি বলো':time):'';
+  $('#ok3').disabled=!day;
+  if(anim){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+}
+cal(false);
+$('#days').addEventListener('click',e=>{
+  const b=e.target.closest('.day');if(!b)return;
+  $$('.day').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  day=days[+b.dataset.i];cal(true);
+});
+$$('.time').forEach(b=>b.addEventListener('click',()=>{
+  $$('.time').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  time=b.textContent;cal(true);
+}));
+function whenText(){
+  if(!day)return 'দিন আর সময় তুমি বলো';
+  return fL.format(day)+(time&&time!=='তুমি বলো'?', '+time:', সময় তুমি বলো');
+}
+$('#ok3').addEventListener('click',()=>{$('#when').textContent=whenText();go(4)});
+
+/* the diya she lights */
+const db=$('#diyab'),rv=$('#rv');
+rv.inert=true;
+db.addEventListener('click',()=>{
+  if(db.classList.contains('lit'))return;
+  db.classList.add('lit');db.setAttribute('aria-label','প্রদীপ জ্বলছে');
+  $('#dh').textContent='';
+  rv.inert=false;rv.classList.add('on');
+  ting();
+  const r=db.getBoundingClientRect();
+  spray(r.left+r.width/2,r.top+r.height*.36,34,{v0:60,v1:240,up:150,s0:3,s1:6,k:2});
+});
+$('#next4').addEventListener('click',()=>go(5));
+
+function reset(){
+  tries=0;hops=0;k=0;said=false;yes.style.setProperty('--s','1');
+  q.textContent='আমার সাথে একটা ডেটে যাবে?';qe.textContent='Will you go on a date with me?';
+  no.textContent='না';hint.textContent='';park();
+  $$('.opt,.day').forEach(b=>b.setAttribute('aria-pressed','false'));
+  day=null;time=null;cal(false);
+  $('#place').textContent='তুমি যেখানে বলবে';$('#when').textContent='দিন আর সময় তুমি বলো';
+  db.classList.remove('lit');db.setAttribute('aria-label','প্রদীপ জ্বালাও');$('#dh').textContent='প্রদীপটা ছুঁয়ে দেখো';
+  rv.classList.remove('on');rv.inert=true;
+}
 $('#again').addEventListener('click',()=>{reset();go(1)});
 
 /* music: Ke Tumi Nandini from 2:27, through YouTube's own player, looping from 2:27 */
@@ -339,8 +474,58 @@ mus.addEventListener('click',()=>{
   if(!ready){startMusic();return}
   if(yp.getPlayerState()===YT.PlayerState.PLAYING)yp.pauseVideo();else yp.playVideo();
 });
+function duck(ms){
+  if(!ready||!yp||!yp.setVolume)return;
+  try{yp.setVolume(35);setTimeout(()=>{try{yp.setVolume(100)}catch(e){}},ms)}catch(e){}
+}
 
-/* falling shiuli flowers and the yes burst */
+/* dhaak and kansor, made in the browser */
+let ax=null;
+function actx(){
+  if(!ax){try{ax=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+  if(ax.state==='suspended')ax.resume().catch(()=>{});
+  return ax;
+}
+function noise(t,g,f,len){
+  const b=ax.createBuffer(1,Math.ceil(ax.sampleRate*len),ax.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const n=ax.createBufferSource(),bp=ax.createBiquadFilter(),a=ax.createGain();
+  n.buffer=b;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=1.2;
+  a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0001,t+len);
+  n.connect(bp).connect(a).connect(ax.destination);n.start(t);
+}
+function boom(t,g){
+  const o=ax.createOscillator(),a=ax.createGain();
+  o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(55,t+.25);
+  a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.005);a.gain.exponentialRampToValueAtTime(.0001,t+.45);
+  o.connect(a).connect(ax.destination);o.start(t);o.stop(t+.5);
+  noise(t,g*.5,1800,.06);
+}
+function kur(t,g){
+  const o=ax.createOscillator(),a=ax.createGain();
+  o.type='triangle';o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(180,t+.08);
+  a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g*.5,t+.003);a.gain.exponentialRampToValueAtTime(.0001,t+.12);
+  o.connect(a).connect(ax.destination);o.start(t);o.stop(t+.15);
+  noise(t,g,3200,.04);
+}
+function bell(t,g,f){
+  [1,1.51,2.27,2.98].forEach((m,i)=>{
+    const o=ax.createOscillator(),a=ax.createGain();
+    o.type='sine';o.frequency.value=f*m;
+    a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g/(i+1),t+.004);a.gain.exponentialRampToValueAtTime(.0001,t+1.2/(1+i*.4));
+    o.connect(a).connect(ax.destination);o.start(t);o.stop(t+1.3);
+  });
+}
+function dhak(){
+  if(!actx())return;
+  duck(3200);
+  const t=ax.currentTime+.06,s=.17;
+  [['b',0],['k',2],['k',3],['b',4],['k',6],['k',7],['b',8],['k',9],['k',10],['k',11],['b',12]].forEach(([x,i])=>{x==='b'?boom(t+i*s,.55):kur(t+i*s,.35)});
+  [0,4,8,12].forEach(i=>bell(t+i*s,.08,1180));
+}
+function ting(){if(!actx())return;duck(1600);bell(ax.currentTime+.02,.14,1320)}
+
+/* falling shiuli flowers, the yes burst and diya sparks */
 const cv=$('#fx'),cx=cv.getContext('2d');let W=0,H=0;
 function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
 size();addEventListener('resize',size);
@@ -361,11 +546,11 @@ function shiuli(x,y,s,r,a){
   cx.fillStyle='#f07d1a';cx.beginPath();cx.arc(0,0,s*.2,0,7);cx.fill();cx.restore();
 }
 function petal(x,y,s,r,c,a){cx.save();cx.translate(x,y);cx.rotate(r);cx.globalAlpha=a;cx.fillStyle=c;cx.beginPath();cx.ellipse(0,0,s*.45,s,0,0,7);cx.fill();cx.restore()}
-function burst(el,n){
+function spray(ox,oy,n,o){
   if(RM.matches)return;
-  const r=el.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;
-  for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(160,560);ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-220,s:rnd(6,11),r:rnd(0,6.3),vr:rnd(-6,6),t:0,life:rnd(1.8,3),k:i%3})}
+  for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(o.v0,o.v1);ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-o.up,s:rnd(o.s0,o.s1),r:rnd(0,6.3),vr:rnd(-6,6),t:0,life:rnd(1.6,2.8),k:o.k!=null?o.k:i%3})}
 }
+function burst(el,n){const r=el.getBoundingClientRect();spray(r.left+r.width/2,r.top+r.height/2,n,{v0:160,v1:560,up:220,s0:6,s1:11})}
 function shower(n){if(RM.matches)return;for(let i=0;i<n;i++){const f=flake();f.y=rnd(-H*.7,-10);f.tmp=1;fl.push(f)}}
 let lt=performance.now();
 function frame(t){
