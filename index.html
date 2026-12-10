@@ -120,11 +120,6 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
 
   <style>
   .pth{fill:var(--path)}
-  .ask{margin:4px 0 0;font:600 16px/1.4 "Hind Siliguri",sans-serif;color:var(--red)}
-  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
-  .opt{min-height:56px;padding:10px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--red) 35%,transparent);background:var(--card);font:500 16px/1.35 "Hind Siliguri",sans-serif;text-align:left;cursor:pointer;transition:background .2s,color .2s}
-  .opt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-  @media(max-width:360px){.opts{grid-template-columns:minmax(0,1fr)}}
   </style>
   <section class="scr" aria-label="কোথায় যাবে">
     <div class="in">
@@ -148,57 +143,7 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
       </svg>
       <h1 class="s" tabindex="-1">তুমি কোথায় যাবে? আমি তো তোমার সাথে স্বর্গের দুয়ার পর্যন্ত হাঁটতে চাই।</h1>
       <p class="en">Wherever you go, I'd walk beside you all the way to heaven's door.</p>
-      <p class="ask">তাহলে, প্রথম ডেটটা কোথায়?</p>
-      <div class="opts">
-        <button class="opt pl" aria-pressed="false">ফুচকা আর লম্বা হাঁটা</button>
-        <button class="opt pl" aria-pressed="false">কফি আর জমিয়ে আড্ডা</button>
-        <button class="opt pl" aria-pressed="false">সূর্যাস্ত, যেখানে খুশি</button>
-        <button class="opt pl" aria-pressed="false">বেস্ট কাপল রিলের শুটিং 🎥</button>
-        <button class="opt pl" aria-pressed="false">তোমার হাতের রান্না চাখা 🍲</button>
-        <button class="opt pl" aria-pressed="false">তুমি বলো, আমি হাজির</button>
-      </div>
-    </div>
-  </section>
-
-  <style>
-  .cal{position:relative;width:min(200px,54vw);padding-bottom:14px;border-radius:14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--red) 30%,transparent);box-shadow:0 10px 24px color-mix(in srgb,var(--red) 16%,transparent);rotate:-2deg;overflow:hidden}
-  .cal-top{position:relative;padding:16px 0 10px;background:var(--red);color:#fff;font:600 16px/1 "Hind Siliguri",sans-serif}
-  .cal-top::before,.cal-top::after{content:"";position:absolute;top:5px;width:9px;height:9px;border-radius:50%;background:var(--bg)}
-  .cal-top::before{left:26%}.cal-top::after{right:26%}
-  .cal-d{margin-top:6px;font-size:clamp(52px,13vw,68px);line-height:1.1;color:var(--red)}
-  .cal-w{font-size:18px;line-height:1.3;padding:0 10px}
-  .cal-t{min-height:21px;margin-top:2px;font:500 15px/1.4 "Hind Siliguri",sans-serif;color:var(--soft)}
-  .cal.pop{animation:pop .35s ease-out}
-  @keyframes pop{from{transform:translateY(-6px) scale(.97)}}
-  .lab{align-self:flex-start;margin:2px 0 -8px;font:600 14px/1.4 "Hind Siliguri",sans-serif;color:var(--soft)}
-  .days{display:flex;gap:8px;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;scrollbar-width:thin}
-  .day{flex:none;scroll-snap-align:start;width:62px;min-height:70px;padding:0;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--red) 35%,transparent);background:var(--card);display:grid;place-content:center;line-height:1.2;cursor:pointer}
-  .day small{font:500 13px "Hind Siliguri",sans-serif;color:var(--soft)}
-  .day b{font-weight:400;font-size:24px}
-  .day[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-  .day[aria-pressed=true] small{color:#fff}
-  .times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
-  .opt.time{min-height:46px;padding:6px 4px;text-align:center;font-size:15px}
-  </style>
-  <section class="scr" aria-label="কবে">
-    <div class="in">
-      <div class="cal" id="cal" aria-live="polite">
-        <div class="cal-top" id="calM"></div>
-        <div class="cal-d" id="calD">?</div>
-        <div class="cal-w" id="calW">একটা দিন বেছে নাও</div>
-        <div class="cal-t" id="calT"></div>
-      </div>
-      <h1 class="s" tabindex="-1">কবে দেখা হচ্ছে?</h1>
-      <p class="lab">দিন</p>
-      <div class="days" id="days"></div>
-      <p class="lab">সময়</p>
-      <div class="times">
-        <button class="opt time" aria-pressed="false">বিকেল ৪টে</button>
-        <button class="opt time" aria-pressed="false">সন্ধে ৬টা</button>
-        <button class="opt time" aria-pressed="false">রাত ৮টা</button>
-        <button class="opt time" aria-pressed="false">তুমি বলো</button>
-      </div>
-      <button class="btn" id="ok3" disabled>ঠিক আছে</button>
+      <button class="btn" id="next2">তারপর…</button>
     </div>
   </section>
 
@@ -280,10 +225,13 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
   <style>
   #why2{opacity:0;transform:translateY(8px);transition:opacity .9s,transform .9s}
   #why2.shown{opacity:1;transform:none}
-  .tkt{width:100%;max-width:400px;margin-top:4px;border:2px dashed var(--red);border-radius:16px;padding:14px 18px;background:var(--card);display:grid;gap:4px;text-align:left}
-  .tkt small{font:500 14px/1.45 "Hind Siliguri",sans-serif;color:var(--soft)}
-  .tkt b{font-weight:400;font-size:23px;line-height:1.35;color:var(--red)}
-  .tkt .wh{font-size:18px;line-height:1.4}
+  .vl{margin:4px 0 -6px;font:600 15px/1.4 "Hind Siliguri",sans-serif;color:var(--soft)}
+  .vn{display:flex;align-items:center;gap:12px;width:min(100%,340px);min-height:60px;padding:8px 16px 8px 8px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--red) 30%,transparent)}
+  .vp{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}
+  .wv{flex:1;height:34px;display:flex;align-items:center;gap:2px}
+  .wv i{flex:1;min-height:3px;border-radius:2px;background:rgba(255,255,255,.45)}
+  .wv i.on{background:#fff}
+  .vt{flex:none;font:600 14px "Hind Siliguri",sans-serif;font-variant-numeric:tabular-nums}
   .soi{color:var(--red)}
   .again{min-height:44px;padding:0 6px;border:0;background:none;font:500 15px "Hind Siliguri",sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   </style>
@@ -294,12 +242,9 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
       <p class="en">Why you? Why not you.</p>
       <p class="p">আমরা একে অপরের জন্যই তৈরি। মা দুর্গাই তো পুজোর ভিড়ে আমাদের দেখা করিয়ে দিলেন।</p>
       <p class="p soi">তুমি আমার সই। আর আমি তোমার সারাজীবনের সই হতে চাই, friend zone-এর নয় 😌</p>
-      <div class="tkt">
-        <small>প্রথম ডেট</small>
-        <b id="place">তুমি যেখানে বলবে</b>
-        <span class="wh" id="when">দিন আর সময় তুমি বলো</span>
-        <small>স্ক্রিনশট নিয়ে আমাকে পাঠিয়ে দাও 💌 আর হ্যাঁ, বেস্ট কাপল রিলটা কিন্তু এখনও বাকি 🎥</small>
-      </div>
+      <p class="vl">শোনো, তুমি নিজেই কী বলেছিলে 🎧</p>
+      <button class="vn" id="vn" aria-label="তোমার ভয়েস নোট চালাও"><span class="vp" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" id="vpi"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span><span class="wv" id="wv" aria-hidden="true"></span><span class="vt" id="vt">০:০৪</span></button>
+      <p class="hint">আর হ্যাঁ, বেস্ট কাপল রিলটা কিন্তু এখনও বাকি 🎥</p>
       <button class="again" id="again">আবার প্রথম থেকে</button>
     </div>
   </section>
@@ -345,7 +290,7 @@ function go(n){
   const f=scr[n].querySelector('[data-f]')||scr[n].querySelector('h1');
   if(f)f.focus({preventScroll:true});
   if(n===1)enter1();
-  if(n===6){why2.classList.remove('shown');clearTimeout(t4);t4=setTimeout(()=>why2.classList.add('shown'),1300);shower(36)}
+  if(n===5){why2.classList.remove('shown');clearTimeout(t4);t4=setTimeout(()=>why2.classList.add('shown'),1300);shower(36)}
 }
 
 /* the question: No starts running at once, Yes arrives after the show has begun */
@@ -420,44 +365,7 @@ yes.addEventListener('click',()=>{
 });
 $('#open').addEventListener('click',()=>{startMusic();go(1)});
 
-/* where */
-let tm;
-$$('.pl').forEach(b=>b.addEventListener('click',()=>{
-  $$('.pl').forEach(o=>o.setAttribute('aria-pressed',o===b));
-  $('#place').textContent=b.textContent;
-  clearTimeout(tm);tm=setTimeout(()=>go(3),750);
-}));
-
-/* when: the next ten days, in Bengali, on a tear-off calendar */
-const fmt=o=>{try{return new Intl.DateTimeFormat('bn-IN',o)}catch(e){return new Intl.DateTimeFormat('en-IN',o)}};
-const fW=fmt({weekday:'short'}),fD=fmt({day:'numeric'}),fM=fmt({month:'long'}),fWL=fmt({weekday:'long'}),fL=fmt({weekday:'long',day:'numeric',month:'long'});
-const days=Array.from({length:10},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return d});
-$('#days').innerHTML=days.map((d,i)=>`<button class="day" aria-pressed="false" data-i="${i}"><small>${fW.format(d)}</small><b>${fD.format(d)}</b></button>`).join('');
-let day=null,time=null;
-function cal(anim){
-  const c=$('#cal');
-  $('#calM').textContent=fM.format(day||days[0]);
-  $('#calD').textContent=day?fD.format(day):'?';
-  $('#calW').textContent=day?fWL.format(day):'একটা দিন বেছে নাও';
-  $('#calT').textContent=time?(time==='তুমি বলো'?'সময় তুমি বলো':time):'';
-  $('#ok3').disabled=!day;
-  if(anim){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
-}
-cal(false);
-$('#days').addEventListener('click',e=>{
-  const b=e.target.closest('.day');if(!b)return;
-  $$('.day').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  day=days[+b.dataset.i];cal(true);
-});
-$$('.time').forEach(b=>b.addEventListener('click',()=>{
-  $$('.time').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  time=b.textContent;cal(true);
-}));
-function whenText(){
-  if(!day)return 'দিন আর সময় তুমি বলো';
-  return fL.format(day)+(time&&time!=='তুমি বলো'?', '+time:', সময় তুমি বলো');
-}
-$('#ok3').addEventListener('click',()=>{$('#when').textContent=whenText();go(4)});
+$('#next2').addEventListener('click',()=>go(3));
 
 /* the diya she lights */
 const db=$('#diyab'),rv=$('#rv');
@@ -471,7 +379,7 @@ db.addEventListener('click',()=>{
   const r=db.getBoundingClientRect();
   spray(r.left+r.width/2,r.top+r.height*.36,34,{v0:60,v1:240,up:150,s0:3,s1:6,k:2});
 });
-$('#next4').addEventListener('click',()=>go(5));
+$('#next4').addEventListener('click',()=>go(4));
 
 /* three shiuli, three reasons, in his words */
 const RS=[['তুমি আমার থেকে অনেক বেশি সুন্দর, তবু কখনো আমাকে ছোট ভাবো না।',"You're far better looking than me, and you never make me feel small."],
@@ -487,20 +395,38 @@ fls.forEach(b=>b.addEventListener('click',()=>{
   const r=b.getBoundingClientRect();spray(r.left+r.width/2,r.top+r.height/2,16,{v0:60,v1:220,up:120,s0:4,s1:8,k:0});
   if(fls.every(x=>x.classList.contains('seen'))){$('#next5').disabled=false;$('#rh').textContent='তিনটে তো শুধু শুরু…'}
 }));
-$('#next5').addEventListener('click',()=>go(6));
+$('#next5').addEventListener('click',()=>go(5));
 
 function reset(){
   tries=0;hops=0;k=0;said=false;yes.style.setProperty('--s','1');
   q.textContent='আমার সাথে একটা ডেটে যাবে?';qe.textContent='Will you go on a date with me?';
   no.textContent='না';hint.textContent='';park();
-  $$('.opt,.day').forEach(b=>b.setAttribute('aria-pressed','false'));
-  day=null;time=null;cal(false);
-  $('#place').textContent='তুমি যেখানে বলবে';$('#when').textContent='দিন আর সময় তুমি বলো';
+  vo.pause();vo.currentTime=0;
   db.classList.remove('lit');db.setAttribute('aria-label','প্রদীপ জ্বালাও');$('#dh').textContent='প্রদীপটা ছুঁয়ে দেখো';
   rv.classList.remove('on');rv.inert=true;
   fls.forEach(x=>x.classList.remove('seen','cur'));rc.classList.remove('show');$('#next5').disabled=true;$('#rh').textContent='একটা একটা করে ফুল ছুঁয়ে দেখো';
 }
 $('#again').addEventListener('click',()=>{reset();go(1)});
+
+/* her voice note, played like a DM voice message; the song dips while she speaks */
+const BARS=[19,15,14,62,18,33,83,100,81,17,14,14,39,73,57,14,26,55,47,32,85,75,87,79,63,58,82,79,80,59,15,14,14,14];
+const wv=$('#wv');wv.innerHTML=BARS.map(h=>`<i style="height:${h}%"></i>`).join('');
+const bars=[...wv.children],vo=new Audio('voice.mp3'),vpi=$('#vpi'),vt=$('#vt');
+vo.preload='auto';
+const PLAY='<path fill="currentColor" d="M8 5v14l11-7z"/>',PAUSE='<path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const vtime=t=>{t=Math.max(0,Math.ceil(t));return bn(Math.floor(t/60))+':'+bn(String(t%60).padStart(2,'0'))};
+let ducked=false;
+function duckOn(){if(ready&&yp&&yp.setVolume){try{yp.setVolume(12);ducked=true}catch(e){}}}
+function duckOff(){if(ducked){try{yp.setVolume(100)}catch(e){}ducked=false}}
+function vdraw(){const d=vo.duration||4,f=vo.currentTime/d;bars.forEach((b,i)=>b.classList.toggle('on',i/bars.length<f));vt.textContent=vtime(d-vo.currentTime)}
+function vloop(){vdraw();if(!vo.paused)requestAnimationFrame(vloop)}
+$('#vn').addEventListener('click',()=>{
+  if(vo.paused){duckOn();vo.play().catch(()=>duckOff())}else vo.pause();
+});
+vo.addEventListener('play',()=>{vpi.innerHTML=PAUSE;$('#vn').setAttribute('aria-label','থামাও');vloop()});
+vo.addEventListener('pause',()=>{vpi.innerHTML=PLAY;$('#vn').setAttribute('aria-label','তোমার ভয়েস নোট চালাও');duckOff()});
+vo.addEventListener('ended',()=>{vo.currentTime=0;vdraw();duckOff()});
 
 /* music: Ke Tumi Nandini from 2:27, through YouTube's own player, looping from 2:27 */
 const VID='pH-3zwRL0Cg',FROM=147;
