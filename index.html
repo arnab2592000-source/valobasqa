@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>একটা ছোট্ট প্রশ্ন</title>
 <meta property="og:title" content="একটা ছোট্ট প্রশ্ন">
-<meta property="og:description" content="তোমার জন্য, একটু খুলে দেখো 🌸">
+<meta property="og:description" content="সই, তোমার জন্য, একটু খুলে দেখো 🌸">
 <meta name="theme-color" content="#c3141e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +51,7 @@ h1:focus,h2:focus{outline:none}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="alp" viewBox="-100 -100 200 200"></symbol>
+  <symbol id="shi" viewBox="-50 -50 100 100"><path d="M2 4 L12 44" stroke="#f07d1a" stroke-width="8" stroke-linecap="round"/><g class="pt"><ellipse cy="-21" rx="11" ry="20"/><ellipse cy="-21" rx="11" ry="20" transform="rotate(60)"/><ellipse cy="-21" rx="11" ry="20" transform="rotate(120)"/><ellipse cy="-21" rx="11" ry="20" transform="rotate(180)"/><ellipse cy="-21" rx="11" ry="20" transform="rotate(240)"/><ellipse cy="-21" rx="11" ry="20" transform="rotate(300)"/></g><circle r="7" fill="#f07d1a"/></symbol>
 </svg>
 <div class="rim t"></div>
 <div class="rim b"></div>
@@ -90,9 +91,9 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
   <section class="scr on" aria-label="শুরু">
     <div class="in">
       <svg class="pic big" aria-hidden="true"><use href="#alp"/></svg>
-      <h1 tabindex="-1">এই যে, শুনছো?</h1>
-      <p class="p">প্যান্ডেলে হাজার আলো জ্বলছিল, অথচ আমি শুধু তোমাকেই দেখছিলাম।</p>
-      <p class="en">A thousand lights at the pandal, and I only saw you.</p>
+      <h1 tabindex="-1">এই যে সই, শুনছো?</h1>
+      <p class="p">প্যান্ডেলে হাজার আলো জ্বলছিল। শাড়িতে তুমি, লাখে একজন… আর আমি শুধু তোমাকেই দেখছিলাম।</p>
+      <p class="en">A thousand lights at the pandal, you in a saree, one in a million. I only saw you.</p>
       <button class="btn" id="open">খুলে দেখো</button>
       <p class="hint">আওয়াজটা একটু বাড়িয়ে নিও 🎶</p>
     </div>
@@ -152,6 +153,8 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
         <button class="opt pl" aria-pressed="false">ফুচকা আর লম্বা হাঁটা</button>
         <button class="opt pl" aria-pressed="false">কফি আর জমিয়ে আড্ডা</button>
         <button class="opt pl" aria-pressed="false">সূর্যাস্ত, যেখানে খুশি</button>
+        <button class="opt pl" aria-pressed="false">বেস্ট কাপল রিলের শুটিং 🎥</button>
+        <button class="opt pl" aria-pressed="false">তোমার হাতের রান্না চাখা 🍲</button>
         <button class="opt pl" aria-pressed="false">তুমি বলো, আমি হাজির</button>
       </div>
     </div>
@@ -239,8 +242,38 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
         <h1 class="s">তুই আমাকে, আমাকেই চিনতে সাহায্য করেছিস।</h1>
         <p class="p">তাই তো বারবার তোর কাছেই ফিরে আসি।</p>
         <p class="en">Even if the chance is 1%, I want to make it count.</p>
-        <button class="btn" id="next4">আর একটা কথা…</button>
+        <button class="btn" id="next4">আরও আছে…</button>
       </div>
+    </div>
+  </section>
+
+  <style>
+  .pt ellipse{fill:#fff;stroke:color-mix(in srgb,var(--red) 30%,transparent);stroke-width:1.5}
+  .fls{display:flex;gap:clamp(14px,5vw,40px);justify-content:center;width:100%;padding:6px 0}
+  .fl{position:relative;width:clamp(84px,24vw,120px);aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+  .fl svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.14))}
+  .fl:not(.seen){animation:bob 2.4s ease-in-out infinite}
+  .fl:nth-child(2){animation-delay:.4s}.fl:nth-child(3){animation-delay:.8s}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+  .fl.seen{transform:rotate(30deg) scale(1.05)}
+  .fl.cur svg{filter:drop-shadow(0 0 14px rgba(255,190,80,.8))}
+  .fl span{position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:600 15px/28px "Hind Siliguri",sans-serif;rotate:0deg}
+  .fl.seen span{rotate:-30deg}
+  .rcard{width:100%;max-width:460px;min-height:132px;padding:16px 18px;border-radius:16px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--red) 25%,transparent);display:grid;gap:8px;align-content:center;opacity:0;transition:opacity .4s}
+  .rcard.show{opacity:1}
+  .rcard.pop{animation:pop .35s ease-out}
+  </style>
+  <section class="scr" aria-label="ভালো লাগার কারণ">
+    <div class="in">
+      <h1 class="s" tabindex="-1">কেন তোমাকে এত ভালো লাগে?</h1>
+      <p class="hint" id="rh">একটা একটা করে ফুল ছুঁয়ে দেখো</p>
+      <div class="fls">
+        <button class="fl" data-i="0" aria-label="প্রথম কারণ"><svg aria-hidden="true"><use href="#shi"/></svg><span>১</span></button>
+        <button class="fl" data-i="1" aria-label="দ্বিতীয় কারণ"><svg aria-hidden="true"><use href="#shi"/></svg><span>২</span></button>
+        <button class="fl" data-i="2" aria-label="তৃতীয় কারণ"><svg aria-hidden="true"><use href="#shi"/></svg><span>৩</span></button>
+      </div>
+      <div class="rcard" id="rcard" aria-live="polite"><p class="p" id="rtxt"></p><p class="en" id="ren"></p></div>
+      <button class="btn" id="next5" disabled>আর একটা কথা…</button>
     </div>
   </section>
 
@@ -251,20 +284,21 @@ h2{font-size:clamp(26px,6vw,40px);color:var(--red)}
   .tkt small{font:500 14px/1.45 "Hind Siliguri",sans-serif;color:var(--soft)}
   .tkt b{font-weight:400;font-size:23px;line-height:1.35;color:var(--red)}
   .tkt .wh{font-size:18px;line-height:1.4}
+  .soi{color:var(--red)}
   .again{min-height:44px;padding:0 6px;border:0;background:none;font:500 15px "Hind Siliguri",sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   </style>
   <section class="scr" aria-label="শেষ পাতা">
     <div class="in">
-      <svg class="pic sm" aria-hidden="true"><use href="#alp"/></svg>
       <h1 id="why" tabindex="-1">কেন তুমি?</h1>
       <h2 id="why2">তুমি ছাড়া আর কে?</h2>
       <p class="en">Why you? Why not you.</p>
       <p class="p">আমরা একে অপরের জন্যই তৈরি। মা দুর্গাই তো পুজোর ভিড়ে আমাদের দেখা করিয়ে দিলেন।</p>
+      <p class="p soi">তুমি আমার সই। আর আমি তোমার সারাজীবনের সই হতে চাই, friend zone-এর নয় 😌</p>
       <div class="tkt">
         <small>প্রথম ডেট</small>
         <b id="place">তুমি যেখানে বলবে</b>
         <span class="wh" id="when">দিন আর সময় তুমি বলো</span>
-        <small>স্ক্রিনশট নিয়ে আমাকে পাঠিয়ে দাও 💌</small>
+        <small>স্ক্রিনশট নিয়ে আমাকে পাঠিয়ে দাও 💌 আর হ্যাঁ, বেস্ট কাপল রিলটা কিন্তু এখনও বাকি 🎥</small>
       </div>
       <button class="again" id="again">আবার প্রথম থেকে</button>
     </div>
@@ -311,11 +345,11 @@ function go(n){
   const f=scr[n].querySelector('[data-f]')||scr[n].querySelector('h1');
   if(f)f.focus({preventScroll:true});
   if(n===1)enter1();
-  if(n===5){why2.classList.remove('shown');clearTimeout(t4);t4=setTimeout(()=>why2.classList.add('shown'),1300);shower(36)}
+  if(n===6){why2.classList.remove('shown');clearTimeout(t4);t4=setTimeout(()=>why2.classList.add('shown'),1300);shower(36)}
 }
 
 /* the question: No starts running at once, Yes arrives after the show has begun */
-const msgs=['সত্যি না? 🥺','আরেকবার ভাবো','ধরতে পারবে না 😝','মা দুর্গা দেখছেন কিন্তু 👀','এত নিষ্ঠুর? 💔','ফুচকা খাওয়াবো তো!','বোতামটাও রাজি নয়','হ্যাঁ-টা টিপে দাও না 🌸','পালাই পালাই 🏃'];
+const msgs=['সত্যি না? 🥺','আরেকবার ভাবো','ধরতে পারবে না 😝','মা দুর্গা দেখছেন কিন্তু 👀','এত নিষ্ঠুর? 💔','ফুচকা খাওয়াবো তো!','বোতামটাও রাজি নয়','হ্যাঁ-টা টিপে দাও না 🌸','পালাই পালাই 🏃','‘ভাই’ বললে কিন্তু হবে না 😤'];
 function enter1(){
   clearTimeout(yesT);clearTimeout(hopS);clearInterval(hopT);
   if(said)return;
@@ -439,6 +473,22 @@ db.addEventListener('click',()=>{
 });
 $('#next4').addEventListener('click',()=>go(5));
 
+/* three shiuli, three reasons, in his words */
+const RS=[['তুমি আমার থেকে অনেক বেশি সুন্দর, তবু কখনো আমাকে ছোট ভাবো না।',"You're far better looking than me, and you never make me feel small."],
+ ['তোমার কাছে রান্না মানে শিল্প, আর তাতে তোমার পুরো মনটা থাকে।','To you cooking is an art, and your whole heart goes into it.'],
+ ['আমি যা-ই করি, তুমি আমাকে বুঝিয়ে দাও আমি যথেষ্ট ভালো।',"Whatever I do, you make me feel I'm good enough."]];
+const fls=$$('.fl'),rc=$('#rcard');
+fls.forEach(b=>b.addEventListener('click',()=>{
+  const i=+b.dataset.i;
+  fls.forEach(x=>x.classList.toggle('cur',x===b));b.classList.add('seen');
+  $('#rtxt').textContent=RS[i][0];$('#ren').textContent=RS[i][1];
+  rc.classList.add('show');rc.classList.remove('pop');void rc.offsetWidth;rc.classList.add('pop');
+  if(actx()){bell(ax.currentTime+.02,.1,[1180,1320,1480][i])}
+  const r=b.getBoundingClientRect();spray(r.left+r.width/2,r.top+r.height/2,16,{v0:60,v1:220,up:120,s0:4,s1:8,k:0});
+  if(fls.every(x=>x.classList.contains('seen'))){$('#next5').disabled=false;$('#rh').textContent='তিনটে তো শুধু শুরু…'}
+}));
+$('#next5').addEventListener('click',()=>go(6));
+
 function reset(){
   tries=0;hops=0;k=0;said=false;yes.style.setProperty('--s','1');
   q.textContent='আমার সাথে একটা ডেটে যাবে?';qe.textContent='Will you go on a date with me?';
@@ -448,6 +498,7 @@ function reset(){
   $('#place').textContent='তুমি যেখানে বলবে';$('#when').textContent='দিন আর সময় তুমি বলো';
   db.classList.remove('lit');db.setAttribute('aria-label','প্রদীপ জ্বালাও');$('#dh').textContent='প্রদীপটা ছুঁয়ে দেখো';
   rv.classList.remove('on');rv.inert=true;
+  fls.forEach(x=>x.classList.remove('seen','cur'));rc.classList.remove('show');$('#next5').disabled=true;$('#rh').textContent='একটা একটা করে ফুল ছুঁয়ে দেখো';
 }
 $('#again').addEventListener('click',()=>{reset();go(1)});
 
