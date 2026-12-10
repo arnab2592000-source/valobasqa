@@ -331,11 +331,11 @@ function fly(){
 }
 function place(px,py){
   const W=innerWidth,H=innerHeight,bw=no.offsetWidth,bh=no.offsetHeight,m=16,top=86,bot=110;
-  const rr=row.getBoundingClientRect(),pad=16;
+  const av=[row,q,qe].map(el=>el.getBoundingClientRect()),pad=14;
   const far=[];let best=null,bs=-1;
-  for(let i=0;i<40;i++){
+  for(let i=0;i<60;i++){
     const x=m+Math.random()*Math.max(1,W-bw-2*m),y=top+Math.random()*Math.max(1,H-bh-top-bot);
-    if(x+bw>rr.left-pad&&x<rr.right+pad&&y+bh>rr.top-pad&&y<rr.bottom+pad)continue;
+    if(av.some(rr=>x+bw>rr.left-pad&&x<rr.right+pad&&y+bh>rr.top-pad&&y<rr.bottom+pad))continue;
     const d=Math.hypot(x+bw/2-px,y+bh/2-py);
     if(d>Math.min(W,H)*.35)far.push([x,y]);
     if(d>bs){bs=d;best=[x,y]}
